@@ -1,12 +1,18 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
+
+    // ✅ TEST environment me DB connect skip karo
+    if (process.env.NODE_ENV === 'test') {
+        return;
+    }
+
     try {
         const conn = await mongoose.connect(process.env.MONGODB_URI, {
             useNewUrlParser: true,
             useUnifiedTopology: true
         });
-        
+
         console.log(`MongoDB Connected: ${conn.connection.host}`);
     } catch (error) {
         console.error(`Error: ${error.message}`);
@@ -15,3 +21,4 @@ const connectDB = async () => {
 };
 
 module.exports = connectDB;
+

@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "test": "jest --verbose",
+    "test": "NODE_ENV=test jest --verbose",
     "test:watch": "jest --watch"
   },
   "dependencies": {
