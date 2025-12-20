@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');  // Add this line
 require('dotenv').config();
 const connectDB = require('../config/database');
 const todoRoutes = require('./routes/todoRoutes');
@@ -14,16 +15,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Serve static files from public folder
+app.use(express.static(path.join(__dirname, '../public')));
+
 // Routes
 app.get('/', (req, res) => {
-    res.json({
-        message: 'Todo API is running...',
-        endpoints: {
-            todos: '/api/todos'
-        }
-    });
+    res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
+// API Routes
 app.use('/api/todos', todoRoutes);
 
 // Error handling middleware
@@ -33,4 +33,5 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
+    console.log(`Frontend available at: http://localhost:${PORT}`);
 });

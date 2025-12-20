@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <h1>My Todo App</h1>
+            </div>
+            <div class="user-info">
+                <span id="username">Welcome, User!</span>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="user-profile">
+                    <div class="profile-pic">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3 id="userEmail">user@example.com</h3>
+                    <button onclick="showAddForm()" class="add-todo-btn">
+                        <i class="fas fa-plus"></i> Add New Todo
+                    </button>
+                </div>
+
+                <div class="categories">
+                    <h3><i class="fas fa-filter"></i> Categories</h3>
+                    <ul>
+                        <li onclick="filterTodos('all')" class="active">
+                            <i class="fas fa-list"></i> All Tasks
+                            <span id="count-all" class="count">0</span>
+                        </li>
+                        <li onclick="filterTodos('pending')">
+                            <i class="fas fa-clock"></i> Pending
+                            <span id="count-pending" class="count">0</span>
+                        </li>
+                        <li onclick="filterTodos('completed')">
+                            <i class="fas fa-check-circle"></i> Completed
+                            <span id="count-completed" class="count">0</span>
+                        </li>
+                        <li onclick="filterTodos('important')">
+                            <i class="fas fa-star"></i> Important
+                            <span id="count-important" class="count">0</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="todo-form" id="todoForm" style="display: none;">
+                    <h3><i class="fas fa-edit"></i> Add/Edit Todo</h3>
+                    <form id="todoFormElement">
+                        <input type="hidden" id="todoId">
+                        <div class="form-group">
+                            <label for="title"><i class="fas fa-heading"></i> Title *</label>
+                            <input type="text" id="title" placeholder="What needs to be done?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description"><i class="fas fa-align-left"></i> Description</label>
+                            <textarea id="description" placeholder="Add details..." rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category"><i class="fas fa-tag"></i> Category</label>
+                                <select id="category">
+                                    <option value="general">General</option>
+                                    <option value="work">Work</option>
+                                    <option value="personal">Personal</option>
+                                    <option value="shopping">Shopping</option>
+                                    <option value="health">Health</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-flag"></i> Priority</label>
+                                <div class="priority-buttons">
+                                    <button type="button" class="priority-btn low" onclick="setPriority('low')">
+                                        Low
+                                    </button>
+                                    <button type="button" class="priority-btn medium active" onclick="setPriority('medium')">
+                                        Medium
+                                    </button>
+                                    <button type="button" class="priority-btn high" onclick="setPriority('high')">
+                                        High
+                                    </button>
+                                </div>
+                                <input type="hidden" id="priority" value="medium">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" onclick="hideForm()" class="cancel-btn">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="save-btn">
+                                <i class="fas fa-save"></i> Save Todo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="todos-container">
+                    <div class="todos-header">
+                        <h2 id="categoryTitle"><i class="fas fa-tasks"></i> All Tasks</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search todos..." onkeyup="searchTodos()">
+                        </div>
+                    </div>
+
+                    <div class="todos-list" id="todosList">
+                        <!-- Todos yahan load honge -->
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>No todos yet</h3>
+                            <p>Add your first todo to get started!</p>
+                            <button onclick="showAddForm()" class="add-first-btn">
+                                <i class="fas fa-plus"></i> Add Your First Todo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
