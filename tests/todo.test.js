@@ -1,16 +1,7 @@
 const request = require('supertest');
-const mongoose = require('mongoose');
 const app = require('../src/app');
 
 describe('Todo API Tests', () => {
-    beforeAll(async () => {
-        // Test database connection
-        await mongoose.connect(process.env.MONGODB_URI_TEST || 'mongodb://localhost:27017/todo-test');
-    });
-
-    afterAll(async () => {
-        await mongoose.connection.close();
-    });
 
     test('GET / - Should return API status', async () => {
         const response = await request(app).get('/');
@@ -39,4 +30,6 @@ describe('Todo API Tests', () => {
         expect(response.body.success).toBe(true);
         expect(Array.isArray(response.body.data)).toBe(true);
     });
+
 });
+
