@@ -1,13 +1,16 @@
 const express = require('express');
 const cors = require('cors');
-const path = require('path');  // Add this line
+const path = require('path');
 require('dotenv').config();
-const connectDB = require('../config/database');
+
+// IMPORTANT: Database connection ko conditional rakho
+let connectDB;
+if (process.env.NODE_ENV !== 'test') {
+    connectDB = require('../config/database');
+}
+
 const todoRoutes = require('./routes/todoRoutes');
 const errorHandler = require('./middleware/errorHandler');
-
-// Connect to database
-connectDB();
 
 const app = express();
 
@@ -29,9 +32,21 @@ app.use('/api/todos', todoRoutes);
 // Error handling middleware
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 3000;
+// Server creation function
+const startServer = () => {
+    const PORT = process.env.PORT || 3000;
+    const server = app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+        console.log(`Frontend available at: http://localhost:${PORT}`);
+    });
+    return server;
+};
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-    console.log(`Frontend available at: http://localhost:${PORT}`);
-});
+// Export for testing
+module.exports = { app, startServer };
+
+// Only connect DB and start server if NOT in test environment
+if (process.env.NODE_ENV !== 'test') {
+    connectDB();
+    startServer();
+}
