@@ -119,11 +119,14 @@ Create a .env file:
 PORT=3000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/todo
 
+
 🧪 Testing Environment
 MONGODB_URI_TEST=mongodb://localhost:27017/todo-test
 
+
 🐳 Run with Docker (Recommended)
 docker-compose up --build
+
 
 📍 App will be available at:
 http://localhost:3000
@@ -131,12 +134,15 @@ http://localhost:3000
 
 
 ▶ Run Locally (Without Docker)
-
 npm install
 npm run dev
-🧪 Run Automated Tests
 
+
+
+🧪 Run Automated Tests
 npm test
+
+
 ✔ Jest + Supertest
 ✔ CI-friendly
 ✔ Separate test database
@@ -158,10 +164,3 @@ Debugging production-like issues
 Haram Fatima
 DevOps Engineer 
 
-
-
-
-
-
-
-ChatGPT can make mistakes. Check important info.
