@@ -5,6 +5,7 @@ A modern Todo Management Application built with Node.js + MongoDB, designed and 
 
 ✨ This project is not just a CRUD app — it’s a DevOps-ready, containerized, CI-friendly application built with production mindset.
 
+
 🌟 What Makes This Project Special?
 
 ✔ Clean & modern UI
@@ -16,11 +17,14 @@ A modern Todo Management Application built with Node.js + MongoDB, designed and 
 
 🎯 Built to simulate how real applications are developed, tested, and deployed in industry.
 
+
+
 🖼️ Application Preview
 
 👀 Here’s how the Todo App looks:
 
 <img width="1501" height="787" alt="Todo App UI" src="https://github.com/user-attachments/assets/23d7e5a4-b2e9-469b-8d28-70b3514640e1" />
+
 💡 UI Features
 
 Add new todos
@@ -28,6 +32,7 @@ Priority levels (Low / Medium / High)
 Categories
 Task status tracking
 Clean dashboard layout
+
 
 🧩 Features Breakdown
 📝 Todo Management
@@ -56,11 +61,13 @@ Environment isolation
 CI-friendly automated tests
 Ready for GitHub Actions 
 
+
 🛠 Tech Stack
 Frontend
 HTML
 CSS
 JavaScript
+
 
 Backend
 Node.js
@@ -74,6 +81,7 @@ Docker Compose
 Git & GitHub
 CI Pipelines (GitHub Actions)
 Jest & Supertest
+
 
 📁 Project Structure (Production Style)
 todo-api-project/
@@ -99,6 +107,7 @@ todo-api-project/
 ├── .env
 ├── package.json
 └── README.md
+
 
 ⚙ Environment Configuration
 
