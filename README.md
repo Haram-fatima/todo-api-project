@@ -110,6 +110,7 @@ todo-api-project/
 └── README.md
 
 
+
 ⚙ Environment Configuration
 
 Create a .env file:
@@ -137,25 +138,19 @@ npm test
 
 
 ✔ Jest + Supertest
-
 ✔ CI-friendly
-
 ✔ Separate test database
+
 
 🎯 Learning Outcomes
 
 This project helped me practice:
 
 Backend API design
-
 Database integration
-
 Environment-based configuration
-
 Dockerization
-
 CI pipeline fundamentals
-
 Debugging production-like issues
 
 👩‍💻 Author
