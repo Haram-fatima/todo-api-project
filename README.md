@@ -109,51 +109,53 @@ todo-api-project/
 ├── package.json
 └── README.md
 
+## ⚙ Environment Configuration
 
+Create a `.env` file:
 
-⚙ Environment Configuration
-
-Create a .env file:
-
+```env
 PORT=3000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/todo
-
 🧪 Testing Environment
+env
+Copy code
 MONGODB_URI_TEST=mongodb://localhost:27017/todo-test
-
 🐳 Run with Docker (Recommended)
+
 docker-compose up --build
-
-
 📍 Application will be available at:
 
 http://localhost:3000
-
 ▶ Run Locally (Without Docker)
+bash
+Copy code
 npm install
 npm run dev
-
 🧪 Run Automated Tests
+
 npm test
-
-
 ✔ Jest + Supertest
+
 ✔ CI-friendly
+
 ✔ Separate test database
 
-
 🎯 Learning Outcomes
-
 This project helped me practice:
 
 Backend API design
+
 Database integration
+
 Environment-based configuration
+
 Dockerization
+
 CI pipeline fundamentals
+
 Debugging production-like issues
 
 👩‍💻 Author
-
 Haram Fatima
 DevOps Engineer
+
