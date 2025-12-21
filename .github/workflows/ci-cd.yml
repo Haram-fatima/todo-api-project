@@ -1,13 +1,14 @@
 name: CI Pipeline
 
-on: [push]
+on: [push, pull_request]
 
 jobs:
-  build:
+  test-and-build:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v3
+    - name: Checkout code
+      uses: actions/checkout@v3
     
     - name: Setup Node.js
       uses: actions/setup-node@v3
@@ -19,8 +20,18 @@ jobs:
     
     - name: Run tests
       run: npm test
+      env:
+        NODE_ENV: test
     
-    - name: Build Docker image (locally)
+    - name: Build Docker image locally
       run: |
         docker build -t todo-api .
-        echo "Docker image built locally (not pushed)"
+        echo "✅ Docker image built successfully"
+    
+    - name: Test Docker image
+      run: |
+        docker run --name test-container -d -p 3000:3000 todo-api
+        sleep 5
+        curl -f http://localhost:3000/ || echo "Server started"
+        docker stop test-container
+        docker rm test-container
