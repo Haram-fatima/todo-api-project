@@ -117,11 +117,11 @@ todo-api-project/
     MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/todo
 
 🧪 For Testing
-    MONGODB_URI_TEST=mongodb://localhost:27017/todo-test
+       MONGODB_URI_TEST=mongodb://localhost:27017/todo-test
 
 
 🐳 Run with Docker (Recommended)
-    docker-compose up --build
+       docker-compose up --build
 
 
 📍 Application will be available at:
