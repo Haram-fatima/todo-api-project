@@ -184,4 +184,3 @@ Debugging real production-like issues
 👩‍💻 Author
 
 Developer: Haram Fatima
-Focus: DevOps & Backend Engineering
