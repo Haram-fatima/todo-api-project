@@ -1,8 +1,9 @@
+
 ✅ Todo App — DevOps Powered 🚀
 
 A modern Todo Management Application built with Node.js + MongoDB, designed and implemented using real-world DevOps practices.
 
-✨ This project is not just a CRUD app — it’s a DevOps-ready, containerized, CI-friendly application.
+✨ This project is not just a CRUD app — it’s a DevOps-ready, containerized, CI-friendly application built with production mindset.
 
 🌟 What Makes This Project Special?
 
@@ -11,7 +12,7 @@ A modern Todo Management Application built with Node.js + MongoDB, designed and 
 ✔ Dockerized environment
 ✔ CI pipeline ready
 ✔ Production-style project structure
-✔ Perfect for DevOps & Backend portfolios
+✔ Ideal for DevOps & Backend portfolios
 
 🎯 Built to simulate how real applications are developed, tested, and deployed in industry.
 
@@ -19,85 +20,60 @@ A modern Todo Management Application built with Node.js + MongoDB, designed and 
 
 👀 Here’s how the Todo App looks:
 
-💡 Features shown in UI:
+<img width="1501" height="787" alt="Todo App UI" src="https://github.com/user-attachments/assets/23d7e5a4-b2e9-469b-8d28-70b3514640e1" />
+💡 UI Features
 
 Add new todos
-
 Priority levels (Low / Medium / High)
-
 Categories
-
 Task status tracking
-
 Clean dashboard layout
 
 🧩 Features Breakdown
 📝 Todo Management
 
 Create new todos
-
 View all tasks
-
 Update & delete tasks
-
 Priority-based organization
 
 ⚙ Backend API
 
 RESTful API using Express.js
-
-Proper error handling middleware
-
+Centralized error-handling middleware
 Environment-based configuration
 
 🗄 Database
 
 MongoDB (Local & Atlas supported)
-
-Separate test database
-
-Clean schema design
+Separate database for testing
+Clean and scalable schema design
 
 🐳 DevOps & CI
 
 Docker & Docker Compose support
-
 Environment isolation
-
-CI-friendly test execution
-
-Ready for GitHub Actions / Jenkins
+CI-friendly automated tests
+Ready for GitHub Actions 
 
 🛠 Tech Stack
 Frontend
-
 HTML
-
 CSS
-
 JavaScript
 
 Backend
-
 Node.js
-
 Express.js
-
 Database
-
 MongoDB
 
-DevOps Tools
-
+DevOps & Testing
 Docker
-
 Docker Compose
-
 Git & GitHub
-
-CI Pipelines GitHub Actions 
-
-Jest & Supertest (Testing)
+CI Pipelines (GitHub Actions)
+Jest & Supertest
 
 📁 Project Structure (Production Style)
 todo-api-project/
@@ -109,7 +85,7 @@ todo-api-project/
 │   ├── models/
 │   └── middleware/
 │
-├── config/             # DB & config files
+├── config/             # Database & config
 │   └── database.js
 │
 ├── public/             # Frontend
@@ -131,21 +107,19 @@ Create a .env file:
 PORT=3000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/todo
 
-
-🧪 For testing:
-
+🧪 For Testing
 MONGODB_URI_TEST=mongodb://localhost:27017/todo-test
 
 🐳 Run with Docker (Recommended)
 docker-compose up --build
 
 
-📍 App runs at:
+📍 Application will be available at:
 
 http://localhost:3000
 
 
-🔥 Docker ensures same behavior on every system — DevOps win.
+🔥 Docker ensures consistent behavior across all environments — DevOps win.
 
 ▶ Run Locally (Without Docker)
 npm install
@@ -159,9 +133,6 @@ npm test
 ✔ CI-friendly
 ✔ Separate test database
 
-<img width="1501" height="787" alt="image" src="https://github.com/user-attachments/assets/23d7e5a4-b2e9-469b-8d28-70b3514640e1" />
-
-
 
 📌 This flow mirrors real-world DevOps pipelines.
 
@@ -170,17 +141,13 @@ npm test
 This project helped me practice:
 
 Backend API design
-
 Database integration
-
-Environment-based configs
-
+Environment-based configuration
 Dockerization
-
-CI pipeline basics
-
-Debugging real production-like issues
+CI pipeline fundamentals
+Debugging production-like issues
 
 👩‍💻 Author
 
 Developer: Haram Fatima
+Focus: DevOps & Backend Engineering
